@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+      "Liberation Mono", monospace;
+  }
+
+  /*
+   * Indicador de foco visível e forte — demonstra o critério 2.4.7 (Foco Visível)
+   * e 2.4.13 (Focus Appearance) da WCAG. É a "assinatura" visual do projeto.
+   */
+  :focus-visible {
+    outline: 4px solid theme("colors.accent");
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Respeita quem prefere menos movimento (critério 2.3.3 / boa prática) */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Skip link — pula direto para o conteúdo (critério 2.4.1 Bypass Blocks) */
+  .skip-link {
+    @apply absolute left-4 top-4 z-50 -translate-y-24 rounded bg-ink px-5 py-3 text-base font-semibold text-paper transition-transform;
+  }
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
+}
